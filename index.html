@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>IRON FRONT: WW2</title>
+  <meta name="description" content="Iron Front: WW2 is a top-down infantry shooter set in Europe, 1944. Six missions, stealth and open combat, desktop and mobile.">
+  <meta name="theme-color" content="#2b3320">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/ui/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/images/ui/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Iron Front">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-platform="desktop" data-state="loading">
+  <canvas id="game" aria-label="Game view"></canvas>
+
+  <main id="screens">
+    <!-- Loading -->
+    <section id="s-loading" class="screen active">
+      <div class="loadbox">
+        <h1 class="logo small"><span>Iron Front</span></h1>
+        <div class="bar"><i id="loadbar"></i></div>
+        <p id="loadtext">Preparing battlefield...</p>
+      </div>
+    </section>
+
+    <!-- Main menu -->
+    <section id="s-menu" class="screen">
+      <div class="frontline" aria-hidden="true"></div>
+      <div class="menu">
+        <p class="kicker">Europe, 1944</p>
+        <h1 class="logo" aria-label="Iron Front"><span>IRON</span><span>FRONT</span></h1>
+        <p class="tag">A top-down infantry shooter. Behind enemy lines, on foot.</p>
+        <nav class="menunav" aria-label="Main menu">
+          <button class="btn primary" id="btn-continue" data-action="menu-continue"><span id="continueLabel">Start campaign</span></button>
+          <button class="btn" data-action="menu-campaign">Campaign missions</button>
+          <button class="btn" data-action="menu-settings">Settings</button>
+          <button class="btn" data-action="menu-help">How to play</button>
+          <button class="btn" id="btn-install" data-action="menu-install">Install app</button>
+        </nav>
+        <p class="meta" id="menuProgress"></p>
+      </div>
+    </section>
+
+    <!-- Campaign -->
+    <section id="s-campaign" class="screen">
+      <div class="panelwrap">
+        <header class="shead"><h2>Campaign</h2><button class="btn small" data-action="back-menu">Back</button></header>
+        <div id="missionList" class="cards"></div>
+        <footer class="sfoot"><button class="btn small danger" data-action="reset-progress">Reset progress</button></footer>
+      </div>
+    </section>
+
+    <!-- Briefing -->
+    <section id="s-briefing" class="screen">
+      <div class="panelwrap wide">
+        <header class="shead"><h2>Mission briefing</h2><button class="btn small" data-action="briefing-back">Back</button></header>
+        <div id="brief" class="brief"></div>
+        <footer class="sfoot"><button class="btn primary" data-action="deploy">Deploy</button></footer>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="s-settings" class="screen">
+      <div class="panelwrap wide">
+        <header class="shead"><h2>Settings</h2><button class="btn small" data-action="settings-back">Back</button></header>
+        <div class="setcols">
+          <div id="settingsBody" class="setcol"></div>
+          <div class="setcol"><h3>Key bindings</h3><div id="keysBody"></div><button class="btn small" data-action="reset-controls">Reset key bindings</button></div>
+        </div>
+        <footer class="sfoot"><button class="btn small danger" data-action="reset-progress">Reset campaign progress</button></footer>
+      </div>
+    </section>
+
+    <!-- Pause -->
+    <section id="s-pause" class="screen dim">
+      <div class="panelwrap narrow">
+        <header class="shead"><h2>Paused</h2></header>
+        <div class="stack">
+          <button class="btn primary" data-action="pause-resume">Resume</button>
+          <button class="btn" data-action="pause-restart">Restart mission</button>
+          <button class="btn" data-action="pause-settings">Settings</button>
+          <button class="btn" data-action="pause-menu">Return to main menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission result -->
+    <section id="s-end" class="screen dim">
+      <div class="panelwrap narrow"><div id="endBody"></div></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+
+  <div id="rotate" class="rotate hidden">
+    <div class="rotbox">
+      <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="20" y="6" width="24" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 56c10 6 30 6 40 0m0 0l-6-1m6 1l-1-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <h2>Rotate your device</h2>
+      <p>Iron Front plays best in landscape.</p>
+      <button class="btn small" data-action="rotate-anyway">Play in portrait anyway</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <noscript><p style="color:#eee;padding:2rem">Iron Front needs JavaScript enabled.</p></noscript>
+
+  <script src="js/utils.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/mobile.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/collision.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/weapons.js"></script>
+  <script src="js/bullets.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/missions.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
